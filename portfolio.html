@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusIT | Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--navy:#0a192f;--navy-light:#112240;--navy-mid:#1a2f4a;--light-green:#b7e4c7;--light-green-soft:#d8f3dc;--gold:#d4af37;--gold-light:#f5e6b0;--white:#fff;--gray:#e0e0e0;--text-muted:rgba(255,255,255,0.7);--shadow:0 20px 30px -10px rgba(0,0,0,0.3);--transition:all 0.4s cubic-bezier(0.2,0.9,0.4,1)}
+    body{font-family:'Inter','Segoe UI',sans-serif;background:var(--navy);color:var(--white);line-height:1.6;overflow-x:hidden;scroll-behavior:smooth}
+    a{text-decoration:none;color:inherit}ul{list-style:none}img{max-width:100%;display:block}
+    .container{max-width:1280px;margin:0 auto;padding:0 2rem}
+    h1{font-size:3.2rem;font-weight:800;line-height:1.2}
+    h2{font-size:2.8rem;margin-bottom:1.5rem;position:relative;display:inline-block}
+    h2::after{content:'';position:absolute;bottom:-12px;left:0;width:80px;height:4px;background:var(--gold);border-radius:2px}
+    .section-title{text-align:center;margin-bottom:3.5rem}
+    .section-title h2::after{left:50%;transform:translateX(-50%)}
+    .btn{display:inline-block;padding:0.9rem 2.2rem;border-radius:50px;font-weight:600;letter-spacing:0.5px;transition:var(--transition);cursor:pointer;border:none;font-size:1rem;position:relative;overflow:hidden}
+    .btn-primary{background:var(--gold);color:var(--navy);box-shadow:0 8px 20px -6px rgba(212,175,55,0.5)}
+    .btn-primary:hover{transform:translateY(-5px) scale(1.02);box-shadow:0 20px 30px -8px rgba(212,175,55,0.7)}
+    .btn-secondary{background:transparent;color:var(--white);border:2px solid var(--light-green)}
+    .btn-secondary:hover{background:var(--light-green);color:var(--navy);transform:translateY(-5px)}
+    .btn-outline-gold{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+    .btn-outline-gold:hover{background:var(--gold);color:var(--navy)}
+    .btn-small{padding:0.5rem 1.2rem;font-size:0.9rem}
+    .navbar{position:fixed;top:0;left:0;width:100%;padding:1.2rem 2rem;z-index:1000;transition:var(--transition);background:rgba(10,25,47,0.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(183,228,199,0.1)}
+    .navbar.scrolled{padding:0.8rem 2rem;background:rgba(10,25,47,0.98);border-bottom:1px solid var(--gold)}
+    .nav-container{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:1.8rem;font-weight:800;letter-spacing:-1px}.logo span{color:var(--gold)}
+    .nav-links{display:flex;gap:2rem;align-items:center}
+    .nav-links a{font-weight:500;transition:var(--transition);position:relative;font-size:0.95rem}
+    .nav-links a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--gold);transition:var(--transition)}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%}.nav-links a:hover{color:var(--gold)}
+    .nav-cta{background:var(--gold);color:var(--navy);padding:0.5rem 1.5rem;border-radius:50px;font-weight:700}
+    .nav-cta:hover{background:var(--gold-light);transform:scale(1.05)}
+    .hamburger{display:none;font-size:1.8rem;cursor:pointer;color:var(--white)}
+    .page-header{padding:10rem 0 4rem;text-align:center;background:linear-gradient(180deg,var(--navy) 0%,var(--navy-mid) 100%)}
+    .page-header h1{font-size:3.5rem;margin-bottom:1rem}
+    .page-header p{font-size:1.2rem;color:var(--text-muted);max-width:600px;margin:0 auto}
+    .portfolio-section{padding:6rem 0}
+    .portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:2.5rem;margin-top:3rem}
+    .portfolio-item{background:rgba(17,34,64,0.8);border-radius:28px;overflow:hidden;border:1px solid rgba(183,228,199,0.15);transition:var(--transition);position:relative}
+    .portfolio-item:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 25px 30px -12px rgba(212,175,55,0.2)}
+    .portfolio-img{height:240px;background:linear-gradient(135deg,var(--navy-mid) 0%,var(--navy) 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .portfolio-img i{font-size:4rem;color:var(--gold);opacity:0.7;transition:var(--transition)}
+    .portfolio-item:hover .portfolio-img i{transform:scale(1.2);opacity:1}
+    .portfolio-info{padding:2rem}
+    .portfolio-tag{background:rgba(212,175,55,0.15);color:var(--gold);padding:0.3rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;display:inline-block;margin-bottom:1rem}
+    .portfolio-info h3{font-size:1.5rem;margin-bottom:0.8rem}
+    .portfolio-info p{color:var(--text-muted);font-size:0.95rem;margin-bottom:1.2rem}
+    .portfolio-info .btn{width:100%;text-align:center}
+    .footer{background:var(--navy-light);padding:5rem 0 2rem;border-top:1px solid rgba(212,175,55,0.2)}
+    .footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:3rem;margin-bottom:3rem}
+    .footer-col h4{font-size:1.2rem;margin-bottom:1.5rem;color:var(--gold)}
+    .footer-col ul li{margin-bottom:0.8rem}
+    .footer-col ul li a{color:var(--text-muted);transition:var(--transition)}
+    .footer-col ul li a:hover{color:var(--light-green);padding-left:5px}
+    .footer-bottom{text-align:center;padding-top:2rem;border-top:1px solid rgba(183,228,199,0.1);color:rgba(255,255,255,0.5);font-size:0.9rem}
+    @media(max-width:900px){
+      h1{font-size:2.8rem}h2{font-size:2.2rem}
+      .nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;background:var(--navy-light);flex-direction:column;justify-content:center;gap:2rem;transition:var(--transition);z-index:999;box-shadow:-10px 0 30px rgba(0,0,0,0.5)}
+      .nav-links.active{right:0}.hamburger{display:block;z-index:1001}.nav-cta{margin-top:1rem}
+    }
+    @media(max-width:600px){
+      .container{padding:0 1.5rem}h1{font-size:2.2rem}h2{font-size:1.8rem}
+      .hero-actions{flex-direction:column;align-items:flex-start}.btn{width:100%;text-align:center}
+    }
+    .reveal{opacity:0;transform:translateY(30px);transition:all 0.8s ease}
+    .reveal.active{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Nexus<span>IT</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="service-security.html">Security</a>
+        <a href="service-software.html">Software</a>
+        <a href="service-hosting.html">Hosting</a>
+        <a href="courses.html">Courses</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="nav-cta">Get Quote</a>
+      </div>
+      <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+    </div>
+  </nav>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Our Portfolio</h1>
+      <p>See how we've helped businesses transform with our technology solutions.</p>
+    </div>
+  </section>
+
+  <section class="portfolio-section">
+    <div class="container">
+      <div class="portfolio-grid">
+        <div class="portfolio-item reveal">
+          <div class="portfolio-img"><i class="fas fa-video"></i></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">Security Systems</span>
+            <h3>Enterprise CCTV Deployment</h3>
+            <p>Installed 120+ HD cameras with facial recognition across a 5-building corporate campus.</p>
+            <a href="contact.html" class="btn btn-outline-gold btn-small">View Case Study</a>
+          </div>
+        </div>
+        <div class="portfolio-item reveal">
+          <div class="portfolio-img"><i class="fas fa-shopping-cart"></i></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">Web Development</span>
+            <h3>E-Commerce Platform</h3>
+            <p>Built a custom e-commerce solution handling 10k+ daily orders with real-time inventory.</p>
+            <a href="contact.html" class="btn btn-outline-gold btn-small">View Case Study</a>
+          </div>
+        </div>
+        <div class="portfolio-item reveal">
+          <div class="portfolio-img"><i class="fas fa-cloud"></i></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">Hosting</span>
+            <h3>Cloud Migration for FinTech</h3>
+            <p>Migrated legacy banking systems to AWS with zero downtime and 40% cost reduction.</p>
+            <a href="contact.html" class="btn btn-outline-gold btn-small">View Case Study</a>
+          </div>
+        </div>
+        <div class="portfolio-item reveal">
+          <div class="portfolio-img"><i class="fas fa-fingerprint"></i></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">Access Control</span>
+            <h3>Biometric Access for Healthcare</h3>
+            <p>Deployed fingerprint and facial recognition systems across 15 clinics for secure access.</p>
+            <a href="contact.html" class="btn btn-outline-gold btn-small">View Case Study</a>
+          </div>
+        </div>
+        <div class="portfolio-item reveal">
+          <div class="portfolio-img"><i class="fas fa-code"></i></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">Software</span>
+            <h3>Custom ERP for Manufacturing</h3>
+            <p>Developed a full ERP system integrating supply chain, HR, and financial modules.</p>
+            <a href="contact.html" class="btn btn-outline-gold btn-small">View Case Study</a>
+          </div>
+        </div>
+        <div class="portfolio-item reveal">
+          <div class="portfolio-img"><i class="fas fa-network-wired"></i></div>
+          <div class="portfolio-info">
+            <span class="portfolio-tag">IT Services</span>
+            <h3>Network Infrastructure Overhaul</h3>
+            <p>Redesigned and deployed a high-availability network for a 500-employee logistics firm.</p>
+            <a href="contact.html" class="btn btn-outline-gold btn-small">View Case Study</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col"><h4>NexusIT</h4><p style="color:var(--text-muted); font-size:0.9rem;">End-to-end technology solutions for modern businesses.</p></div>
+        <div class="footer-col"><h4>Services</h4><ul><li><a href="service-it.html">IT Consultancy</a></li><li><a href="service-software.html">Web Development</a></li><li><a href="service-security.html">Cybersecurity</a></li><li><a href="service-hosting.html">Hosting</a></li></ul></div>
+        <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="courses.html">Courses</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><ul><li><i class="fas fa-envelope" style="margin-right:0.5rem; color:var(--gold);"></i> hello@nexusit.com</li><li><i class="fas fa-phone" style="margin-right:0.5rem; color:var(--gold);"></i> +1 (555) 123-4567</li><li><i class="fas fa-map-marker-alt" style="margin-right:0.5rem; color:var(--gold);"></i> 123 Tech Park, Silicon Valley</li></ul></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 NexusIT. All rights reserved. | <a href="#" style="color:var(--gold);">Privacy Policy</a></p></div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50); });
+    const hamburger = document.getElementById('hamburger'), navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => { navLinks.classList.toggle('active'); const icon = hamburger.querySelector('i'); icon.classList.toggle('fa-bars'); icon.classList.toggle('fa-times'); });
+    document.querySelectorAll('.nav-links a').forEach(link => { link.addEventListener('click', () => { navLinks.classList.remove('active'); hamburger.querySelector('i').classList.remove('fa-times'); hamburger.querySelector('i').classList.add('fa-bars'); }); });
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => { const wh = window.innerHeight; revealElements.forEach(el => { if (el.getBoundingClientRect().top < wh - 100) el.classList.add('active'); }); };
+    window.addEventListener('scroll', revealOnScroll); window.addEventListener('load', revealOnScroll);
+  </script>
+</body>
+</html>
